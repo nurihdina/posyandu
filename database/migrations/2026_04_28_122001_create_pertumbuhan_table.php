@@ -1,0 +1,36 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('pertumbuhan', function (Blueprint $table) {
+    $table->id();
+    $table->foreignId('anak_id')->constrained('anak')->cascadeOnDelete();
+    $table->float('berat_badan'); // kg
+    $table->float('tinggi_badan'); // cm
+    $table->float('lingkar_kepala')->nullable();
+
+    $table->date('tanggal');
+
+    $table->string('sumber'); // kader / orang tua
+
+    $table->timestamps();
+});
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('pertumbuhan');
+    }
+};
