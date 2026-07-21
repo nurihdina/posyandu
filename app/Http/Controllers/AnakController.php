@@ -54,8 +54,8 @@ public function store(Request $request)
         'no_kk' => 'nullable|digits:16',
         'tanggal_lahir' => 'required|date',
         'bb_lahir' => 'nullable|numeric',
-        'tb_lahir' => 'nullable|numeric',
-        'jenis_kelamin' => 'nullable|numeric',
+        'pb_lahir' => 'nullable|numeric',
+        'jenis_kelamin' => 'required',
         'orang_tua_id' => 'nullable|numeric',
     ]);
 
@@ -69,7 +69,7 @@ public function store(Request $request)
             'no_kk' => $request->no_kk,
             'tanggal_lahir' => $request->tanggal_lahir,
             'bb_lahir' => $request->bb_lahir,
-            'tb_lahir' => $request->pb_lahir,
+            'pb_lahir' => $request->pb_lahir,
             'jenis_kelamin' => $request->jenis_kelamin,
             'orang_tua_id' => $orangTuaId
         ]);
@@ -87,7 +87,7 @@ public function storeOrtu(Request $request)
     'no_kk' => 'nullable|digits:16',
     'tanggal_lahir' => 'required|date',
     'bb_lahir' => 'nullable|numeric',
-    'tb_lahir' => 'nullable|numeric',
+    'pb_lahir' => 'nullable|numeric',
     'jenis_kelamin' => 'required',
     ]);
 
@@ -97,7 +97,7 @@ public function storeOrtu(Request $request)
     'no_kk' => $request->no_kk,
     'tanggal_lahir' => $request->tanggal_lahir,
     'bb_lahir' => $request->bb_lahir,
-    'tb_lahir' => $request->pb_lahir,
+    'pb_lahir' => $request->pb_lahir,
     'jenis_kelamin' => $request->jenis_kelamin,
     'orang_tua_id' => auth::id()
     ]);
@@ -168,7 +168,7 @@ public function update(Request $request, $id)
     'no_kk' => 'nullable|digits:16',
     'tanggal_lahir' => 'required|date',
     'bb_lahir' => 'nullable|numeric',
-    'tb_lahir' => 'nullable|numeric',
+    'pb_lahir' => 'nullable|numeric',
     'jenis_kelamin' => 'required',
     ]);
 
@@ -178,7 +178,7 @@ public function update(Request $request, $id)
     'no_kk' => $request->no_kk,
     'tanggal_lahir' => $request->tanggal_lahir,
     'bb_lahir' => $request->bb_lahir,
-    'tb_lahir' => $request->pb_lahir,
+    'pb_lahir' => $request->pb_lahir,
     'jenis_kelamin' => $request->jenis_kelamin,
     ]);
 
@@ -197,7 +197,7 @@ public function updateOrtu(Request $request, $id)
         'no_kk' => $request->no_kk,
         'tanggal_lahir' => $request->tanggal_lahir,
         'bb_lahir' => $request->bb_lahir,
-        'tb_lahir' => $request->pb_lahir,
+        'pb_lahir' => $request->pb_lahir,
         'jenis_kelamin' => $request->jenis_kelamin,
     ]);
 

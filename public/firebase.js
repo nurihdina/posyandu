@@ -1,9 +1,9 @@
 console.log("firebase jalan");
 const firebaseConfig = {
-  apiKey: "AIzaSyAgXRI_o0paTgxegdi6DQeTOhvt4gbJMbM",
-  messagingSenderId: "988755904187",
-  projectId: "posyandu-notif",
-  appId: "1:988755904187:web:e778f43030e843017b4b9e"
+  apiKey: "AIzaSyBrYlyn4FypRkmBrMQ1rSELDH5hzb6Yac8",
+  messagingSenderId: "81787773357",
+  projectId: "posyandu-app-348db",
+  appId: "1:81787773357:web:f91e21cfdf91b5d72b8124"
 };
 
 firebase.initializeApp(firebaseConfig);
@@ -43,6 +43,7 @@ Notification.requestPermission().then(permission => {
   }
 });
 messaging.onMessage((payload) => {
+  
     console.log("Pesan diterima:", payload);
 
     const title = payload.notification.title;

@@ -13,7 +13,7 @@
 <div class="flex min-h-screen">
 
     <!-- SIDEBAR -->
-     <aside class="w-64 bg-blue-50 border-r border-blue-100 min-h-screen">
+    <aside class="w-64 bg-bl-50 border-r border-blue-100 min-h-screen">
 
     <!-- LOGO -->
     <div class="p-8 border-b border-gray-100">
@@ -124,6 +124,20 @@
             <span>Notifikasi</span>
         </a>
 
+        <!-- AKUN -->
+        <p class="mt-6 mb-2 px-4 text-xs font-bold uppercase text-blue-400">
+            Akun
+        </p>
+
+        <a href="{{ route('profile.edit') }}"
+        class="flex items-center gap-3 px-4 py-3 rounded-xl mb-1
+        {{ request()->is('profile')
+                ? 'bg-blue-500 text-white shadow'
+                : 'hover:bg-blue-100' }}">
+
+            <i class="bi bi-person-circle"></i>
+            <span>Profil Saya</span>
+        </a>
     </nav>
 
 </aside>
@@ -187,10 +201,10 @@
     </div>
 
 </div>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-messaging-compat.js"></script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getMessaging, getToken } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
 
-<script>
 const firebaseConfig = {
     apiKey: "AIzaSyBrYlyn4FypRkmBrMQ1rSELDH5hzb6Yac8",
     authDomain: "posyandu-app-348db.firebaseapp.com",
@@ -199,53 +213,53 @@ const firebaseConfig = {
     appId: "1:81787773357:web:f91e21cfdf91b5d72b8124"
 };
 
-// 🔥 INIT FIREBASE
-firebase.initializeApp(firebaseConfig);
+const app = initializeApp(firebaseConfig);
+const messaging = getMessaging(app);
 
-// 🔥 INIT MESSAGING
-const messaging = firebase.messaging();
+window.addEventListener("load", async () => {
 
-// 🔥 JALANKAN SETELAH WINDOW LOAD
-window.addEventListener('load', async () => {
+    if (!("serviceWorker" in navigator)) {
+        console.log("Browser tidak mendukung Service Worker");
+        return;
+    }
 
     try {
 
-        // 🔥 REGISTER SW
-        const registration = await navigator.serviceWorker.register('/firebase-messaging-sw.js');
+        // Register Service Worker
+        const registration = await navigator.serviceWorker.register("/firebase-messaging-sw.js");
 
-        console.log("SW REGISTERED");
-
-        // 🔥 TUNGGU SW AKTIF
+        // Tunggu sampai aktif
         await navigator.serviceWorker.ready;
 
-        console.log("SW READY");
+        console.log("Service Worker aktif");
 
-        // 🔥 IZIN NOTIF
+        // Minta izin notifikasi
         const permission = await Notification.requestPermission();
 
         console.log("IZIN:", permission);
 
-        if (permission !== 'granted') {
+        if (permission !== "granted") {
             return;
         }
 
-        // 🔥 DELAY BIAR SW STABIL
-        await new Promise(resolve => setTimeout(resolve, 2000));
-
-        // 🔥 GET TOKEN
-        const currentToken = await messaging.getToken({
+        // Ambil token
+        const currentToken = await getToken(messaging, {
             vapidKey: "BCkuNyPXmDS3UWxMI0TBSwSyiATlcHPpbhcnGjpDFmQZXdZysIBefoyybcsnIFUSuTTn1xFOdFGZyKHhnMhdixQ",
             serviceWorkerRegistration: registration
         });
 
+        if (!currentToken) {
+            console.log("Token tidak tersedia");
+            return;
+        }
+
         console.log("TOKEN:", currentToken);
 
-        // 🔥 SIMPAN TOKEN
-        fetch('/save-token', {
-            method: 'POST',
+        await fetch("/save-token", {
+            method: "POST",
             headers: {
-                'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                "Content-Type": "application/json",
+                "X-CSRF-TOKEN": "{{ csrf_token() }}"
             },
             body: JSON.stringify({
                 token: currentToken
@@ -253,9 +267,7 @@ window.addEventListener('load', async () => {
         });
 
     } catch (err) {
-
         console.error("ERROR TOKEN:", err);
-
     }
 
 });

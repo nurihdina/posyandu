@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Models\JenisImunisasi;
 use App\Models\NotifikasiLog;
 use App\Models\PelayananAnak;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Auth;
 use Google\Auth\Credentials\ServiceAccountCredentials;
@@ -31,13 +32,53 @@ class JadwalController extends Controller
     {
     // VALIDASI
     $request->validate([
-        'anak_id' => 'required',
-        'jenis_imunisasi_id' => 'required',
         'tanggal' => 'required|date',
     ]);
+    
+    if ($request->broadcast) {
+    $users = User::where('role', 'orang_tua')
+        ->whereNotNull('fcm_token')
+        ->get();
+foreach ($users as $user) {
+    $response = $this->kirimNotif(
+        $user->fcm_token,
+        "Pengumuman Posyandu",
+        "Kegiatan Posyandu akan dilaksanakan pada {$request->tanggal}. Mohon hadir sesuai jadwal."
+    );
+
+    $status = ($response && $response->successful())
+        ? 'success'
+        : 'failed';
+
+    $error = ($response && !$response->successful())
+        ? $response->body()
+        : null;
+
+    $log=NotifikasiLog::create([
+        'user_id' => $user->id,
+        'judul' => 'Pengumuman Posyandu',
+        'pesan' => "Kegiatan Posyandu akan dilaksanakan pada {$request->tanggal}. Mohon hadir sesuai jadwal.",
+        'sent_at' => now(),
+        'status' => $status,
+        'error_message' => $error,
+    ]);
+    Log::info('LOG TERSIMPAN', [
+    'id' => $log->id,
+    'judul' => $log->judul,
+]);
+}
+    return redirect('/jadwal')
+        ->with('success', 'Pengumuman berhasil dikirim');
+}
+
+$request->validate([
+    'anak_id' => 'required',
+    'jenis_imunisasi_id' => 'required',
+    'tanggal' => 'required|date',
+]);
 
     $imunisasi = JenisImunisasi::findOrFail(
-    $request->jenis_imunisasi_id
+        $request->jenis_imunisasi_id
 );
 
 // CEK SUDAH IMUNISASI ATAU BELUM
@@ -70,61 +111,66 @@ if ($sudahImunisasi) {
         return back()->with('error', 'Jadwal sudah ada!');
     }
 
-    // SIMPAN
-    $jadwal = JadwalImunisasi::create([
-    'anak_id' => $request->anak_id,
-    'jenis_imunisasi_id' => $imunisasi->id,
-    'jenis_imunisasi' => $imunisasi->nama_imunisasi,
-    'tanggal' => $request->tanggal,
-
-    'status_kehadiran' => 'Menunggu',
-    'alasan' => null,
-]);
     // AMBIL DATA ANAK
     $anak = Anak::findOrFail($request->anak_id);
+    $umurBulan = Carbon::parse(
+    $anak->tanggal_lahir)->diffInMonths(now());
+    $statusKategori = '';
+    if (
+        $umurBulan >= $imunisasi->usia_rekomendasi_min &&
+        $umurBulan <= $imunisasi->usia_rekomendasi_max
+    ) {
 
-    //CEK MODE BROADCAST ATAU TIDAK
-    if ($request->broadcast) {
-        $users = User::where('role', 'orang_tua')
-            ->whereNotNull('fcm_token')
-            ->get();
+        $statusKategori = 'Usia Rekomendasi';
 
-        foreach ($users as $user) {
-        $response = $this->kirimNotif(
-            $user->fcm_token,
-            "Pengumuman Posyandu",
-            "Jadwal posyandu pada {$request->tanggal}"
-        );
-
-        $status = 'failed';
-        $error = null;
-
-        if ($response && $response->successful()) {
-            $status = 'success';
-        } else {
-            $error = $response
-                ? $response->body()
-                : 'Tidak ada response dari Firebase';
-        }
-
-        NotifikasiLog::create([
-            'user_id' => $user->id,
-            'judul' => 'Pengumuman Posyandu',
-            'pesan' => "Jadwal posyandu pada {$request->tanggal}",
-            'sent_at' => now(),
-            'status' => $status,
-            'error_message' => $error
-        ]);
     }
-    } else {
-        $user = User::find($anak->orang_tua_id);
+    elseif (
+        $umurBulan >= $imunisasi->usia_baduta_min &&
+        $umurBulan <= $imunisasi->usia_baduta_max
+    ) {
 
-        if ($user && $user->fcm_token) {
+        $statusKategori = 'Baduta';
+
+    }
+    elseif (
+        $umurBulan >= $imunisasi->usia_kejar_min &&
+        $umurBulan <= $imunisasi->usia_kejar_max
+    ) {
+
+        $statusKategori = 'Imunisasi Kejar';
+
+    }
+    else {
+
+        $statusKategori = 'Lewat Batas';
+
+    }
+
+    $jadwal = JadwalImunisasi::create([
+
+    'anak_id' => $request->anak_id,
+
+    'jenis_imunisasi_id' => $imunisasi->id,
+
+    'jenis_imunisasi' => $imunisasi->nama_imunisasi,
+
+    'tanggal' => $request->tanggal,
+
+    'kategori_imunisasi' => $statusKategori,
+
+    'status_kehadiran' => 'Menunggu',
+
+    'alasan' => null,
+
+    ]);
+
+    $user = User::find($anak->orang_tua_id);
+    if ($user && $user->fcm_token) {
 
            $response = $this->kirimNotif(
             $user->fcm_token,
-            "Jadwal Imunisasi",
-            "Jadwal imunisasi untuk {$anak->nama} pada {$request->tanggal}"
+            "Pengingat Imunisasi",
+            "{$anak->nama} dijadwalkan imunisasi {$imunisasi->nama_imunisasi} pada {$request->tanggal}"
         );
 
         $status = 'failed';
@@ -141,15 +187,14 @@ if ($sudahImunisasi) {
         NotifikasiLog::create([
             'user_id' => $user->id,
             'judul' => 'Jadwal Imunisasi',
-            'pesan' => "Jadwal imunisasi untuk {$anak->nama} pada {$request->tanggal}",
+            'pesan' => "Jadwal {$imunisasi->nama_imunisasi} untuk {$anak->nama} pada {$request->tanggal}",
             'sent_at' => now(),
             'status' => $status,
             'error_message' => $error
         ]);
     }
+    return redirect('/jadwal')->with('success', 'Jadwal berhasil ditambahkan'); 
 }
-    return redirect('/jadwal')->with('success', 'Jadwal berhasil ditambahkan');
-    }
 
     public function kirimNotif($token, $title, $body)
 {
@@ -180,7 +225,8 @@ if ($sudahImunisasi) {
                 ]
             ]
         ]);
-}
+        
+    }
     public function kirimNotifMassal($tokens, $title, $body)
 {
     $jsonKey = json_decode(file_get_contents(storage_path('app/firebase.json')), true);

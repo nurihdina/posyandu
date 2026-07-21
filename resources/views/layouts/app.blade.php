@@ -79,51 +79,5 @@
     </div>
 
 </div>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getMessaging, getToken } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging.js";
-
-const firebaseConfig = {
-    apiKey: "AIzaSyBrYlyn4FypRkmBrMQ1rSELDH5hzb6Yac8",
-    authDomain: "posyandu-app-348db.firebaseapp.com",
-    projectId: "posyandu-app-348db",
-    messagingSenderId: "81787773357",
-    appId: "1:81787773357:web:f91e21cfdf91b5d72b8124"
-};
-
-const app = initializeApp(firebaseConfig);
-const messaging = getMessaging(app);
-
-// 🔥 REGISTER SERVICE WORKER
-navigator.serviceWorker.register('/firebase-messaging-sw.js')
-.then((registration) => {
-    console.log("Service Worker berhasil");
-
-    Notification.requestPermission().then((permission) => {
-        if (permission === "granted") {
-
-            getToken(messaging, {
-                serviceWorkerRegistration: registration
-            }).then((token) => {
-
-                console.log("TOKEN:", token);
-
-                fetch('/save-token', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                    },
-                    body: JSON.stringify({ token: token })
-                });
-
-            }).catch((err) => {
-                console.log("ERROR TOKEN:", err);
-            });
-
-        }
-    });
-});
-</script>
     </body>
 </html>

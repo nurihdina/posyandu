@@ -91,20 +91,29 @@
                 </td>
 
                 <td class="px-4 py-4">
-                    <div class="flex justify-center">
+                <div class="flex justify-center gap-2">
 
-                        <a href="/kehamilan/{{ $item->id }}"
-                           class="w-9 h-9 flex items-center justify-center rounded-lg bg-blue-50 text-blue-500 hover:bg-blue-100 transition">
+                    <!-- Lihat -->
+                    <a href="/kehamilan/{{ $item->id }}"
+                    class="w-9 h-9 flex items-center justify-center rounded-lg bg-blue-50 text-blue-500 hover:bg-blue-100 transition">
+                        <i class="bi bi-eye"></i>
+                    </a>
 
-                            <i class="bi bi-eye"></i>
+                    <!-- Hapus -->
+                    <form action="{{ route('kehamilan.destroy', $item->id) }}"
+                        method="POST"
+                        onsubmit="return confirm('Yakin ingin menghapus data ibu hamil ini?')">
 
-                        </a>
-
-                    </div>
-                </td>
-
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit"
+                                class="w-9 h-9 flex items-center justify-center rounded-lg bg-red-50 text-red-500 hover:bg-red-100 transition">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </form>
+                </div>
+            </td>
             </tr>
-
             @empty
 
             <tr>

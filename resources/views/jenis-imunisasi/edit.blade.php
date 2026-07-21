@@ -78,6 +78,79 @@
                        class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500">
             </div>
 
+            <!-- Usia Rekomendasi -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                    Usia Rekomendasi Min (bulan)
+                </label>
+
+                <input type="number"
+                    name="usia_rekomendasi_min"
+                    min="0"
+                    value="{{ old('usia_rekomendasi_min', $data->usia_rekomendasi_min) }}"
+                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                    Usia Rekomendasi Max (bulan)
+                </label>
+
+                <input type="number"
+                    name="usia_rekomendasi_max"
+                    min="0"
+                    value="{{ old('usia_rekomendasi_max', $data->usia_rekomendasi_max) }}"
+                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                    Usia Baduta Min (bulan)
+                </label>
+
+                <input type="number"
+                    name="usia_baduta_min"
+                    min="0"
+                    value="{{ old('usia_baduta_min', $data->usia_baduta_min) }}"
+                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                    Usia Baduta Max (bulan)
+                </label>
+
+                <input type="number"
+                    name="usia_baduta_max"
+                    min="0"
+                    value="{{ old('usia_baduta_max', $data->usia_baduta_max) }}"
+                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                    Usia Kejar Min (bulan)
+                </label>
+
+                <input type="number"
+                    name="usia_kejar_min"
+                    min="0"
+                    value="{{ old('usia_kejar_min', $data->usia_kejar_min) }}"
+                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                    Usia Kejar (bulan)
+                </label>
+
+                <input type="number"
+                    name="usia_kejar_max"
+                    min="0"
+                    value="{{ old('usia_kejar_max', $data->usia_kejar_max) }}"
+                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500">
+            </div>
+
         </div>
 
         <!-- Tombol -->

@@ -62,6 +62,7 @@
                     <th class="p-4">Anak</th>
                     <th class="p-4">Imunisasi</th>
                     <th class="p-4">Tanggal</th>
+                     <th class="p-4">Kategori</th>
                     <th class="p-4">Status Jadwal</th>
                     <th class="p-4">Feedback</th>
                     <th class="p-4 text-center">Aksi</th>
@@ -105,6 +106,26 @@
 
                 <td class="p-4">
                     {{ \Carbon\Carbon::parse($j->tanggal)->format('d M Y') }}
+                </td>
+
+               <td class="p-4">
+                @if($j->kategori_imunisasi == 'Usia Rekomendasi')
+                    <span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs">
+                        Usia Rekomendasi
+                    </span>
+                @elseif($j->kategori_imunisasi == 'Baduta')
+                    <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs">
+                         Baduta
+                    </span>
+                @elseif($j->kategori_imunisasi == 'Imunisasi Kejar')
+                    <span class="px-3 py-1 rounded-full bg-yellow-100 text-yellow-700 text-xs">
+                        Imunisasi Kejar
+                    </span>
+                @else
+                    <span class="px-3 py-1 rounded-full bg-red-100 text-red-700 text-xs">
+                        Lewat Batas
+                    </span>
+                @endif
                 </td>
 
                 <td class="p-4">

@@ -17,7 +17,6 @@
 
         <div class="mb-4">
             <label>Tanggal</label>
-
             <input type="date"
                    name="tanggal"
                    class="w-full border p-2 rounded"
@@ -25,26 +24,36 @@
         </div>
 
         <div class="mb-4">
-            <label>Jenis Pelayanan</label>
 
-            <select name="jenis_pelayanan"
-                    class="w-full border p-2 rounded">
+            <label class="block mb-2">
+                Jenis Pelayanan
+            </label>
 
-                <option value="Vitamin A Biru">
-                    Vitamin A Biru
-                </option>
+            <select
+                name="jenis_pelayanan"
+                class="w-full border border-gray-300 rounded-lg p-3"
+                required>
 
-                <option value="Vitamin A Merah">
-                    Vitamin A Merah
-                </option>
+                <option value="">-- Pilih Pelayanan --</option>
 
-                <option value="Obat Cacing">
-                    Obat Cacing
-                </option>
+                <optgroup label="Imunisasi">
+                    @foreach($jenisImunisasi as $imunisasi)
+                        <option value="{{ $imunisasi->nama_imunisasi }}">
+                            {{ $imunisasi->nama_imunisasi }}
+                        </option>
+                    @endforeach
+                </optgroup>
+
+                <optgroup label="Layanan Lain">
+                    <option value="Vitamin A Biru">Vitamin A Biru</option>
+                    <option value="Vitamin A Merah">Vitamin A Merah</option>
+                    <option value="Penimbangan Berat Badan">Penimbangan Berat Badan</option>
+                    <option value="Pengukuran Tinggi Badan">Pengukuran Tinggi Badan</option>
+                </optgroup>
 
             </select>
-        </div>
 
+        </div>
         <div class="mb-4">
             <label>Keterangan</label>
 

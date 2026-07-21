@@ -43,6 +43,12 @@
                     <th class="p-4">Jenis Imunisasi</th>
                     <th class="p-4">Umur Min</th>
                     <th class="p-4">Umur Max</th>
+                    <th class="p-4">Usia Rekomendasi Min</th>
+                     <th class="p-4">Usia Rekomendasi Max</th>
+                    <th class="p-4">Usia Baduta Min</th>
+                     <th class="p-4">Usia Baduta Max</th>
+                      <th class="p-4">Usia Kejar Min</th>
+                       <th class="p-4">Usia Kejar Max</th>
                     <th class="p-4">Status</th>
                     <th class="p-4 text-center">Aksi</th>
                 </tr>
@@ -68,6 +74,30 @@
 
                     <td class="p-4 text-gray-500">
                         {{ $d->umur_max ?? '-' }} bulan
+                    </td>
+
+                     <td class="p-4 text-gray-500">
+                        {{ $d->usia_rekomendasi_min ? $d->usia_rekomendasi_min. ' bulan' : '-' }}
+                    </td>
+
+                    <td class="p-4 text-gray-500">
+                        {{ $d->usia_rekomendasi_max ? $d->usia_rekomendasi_max . ' bulan' : '-' }}
+                    </td>
+
+                     <td class="p-4 text-gray-500">
+                        {{ $d->usia_baduta_min ? $d->usia_baduta_min . ' bulan' : '-' }}
+                    </td>
+
+                     <td class="p-4 text-gray-500">
+                        {{ $d->usia_baduta_max ? $d->usia_baduta_max . ' bulan' : '-' }}
+                    </td>
+
+                    <td class="p-4 text-gray-500">
+                        {{ $d->usia_kejar_min ? $d->usia_kejar_min . ' bulan' : '-' }}
+                    </td>
+
+                     <td class="p-4 text-gray-500">
+                        {{ $d->usia_kejar_max ? $d->usia_kejar_max . ' bulan' : '-' }}
                     </td>
 
                     <td class="p-4">

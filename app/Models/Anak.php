@@ -16,7 +16,7 @@ protected $fillable = [
     'no_kk',
     'tanggal_lahir',
     'bb_lahir',
-    'tb_lahir',
+    'pb_lahir',
     'jenis_kelamin',
     'orang_tua_id'
 ];

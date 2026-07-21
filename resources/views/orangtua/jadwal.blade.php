@@ -44,6 +44,7 @@
                     <th class="p-4">Imunisasi</th>
                     <th class="p-4">Tanggal</th>
                     <th class="p-4">Status Jadwal</th>
+                    <th class="p-4">Kategori</th>
                     <th class="p-4">Feedback</th>
                     <th class="p-4">Aksi</th>
                 </tr>
@@ -97,6 +98,35 @@
                     </span>
 
                 </td>
+
+                <td class="p-4">
+                    @if($item->kategori_imunisasi == 'Usia Rekomendasi')
+
+                        <span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs">
+                            Usia Rekomendasi
+                        </span>
+
+                    @elseif($item->kategori_imunisasi == 'Baduta')
+
+                        <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs">
+                            Baduta
+                        </span>
+
+                    @elseif($item->kategori_imunisasi == 'Imunisasi Kejar')
+
+                        <span class="px-3 py-1 rounded-full bg-yellow-100 text-yellow-700 text-xs">
+                            Imunisasi Kejar
+                        </span>
+
+                    @else
+
+                        <span class="px-3 py-1 rounded-full bg-red-100 text-red-700 text-xs">
+                            Lewat Batas
+                        </span>
+
+                    @endif
+                </td>
+
 
                 <!-- FEEDBACK -->
                 <td class="p-4">

@@ -15,6 +15,7 @@ class JadwalImunisasi extends Model
     'jenis_imunisasi',
     'jenis_imunisasi_id',
     'tanggal',
+    'kategori_imunisasi',
     'status_kehadiran',
     'alasan',
     ];

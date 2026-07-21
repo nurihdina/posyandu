@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Anak;
 use App\Models\PelayananAnak;
+use App\Models\JenisImunisasi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -29,9 +30,17 @@ class PelayananAnakController extends Controller
 
     public function create($id)
     {
-        $anak = Anak::with('orangTua')->findOrFail($id);
+        $anak = Anak::findOrFail($id);
 
-        return view('pelayanan.create', compact('anak'));
+        $jenisImunisasi = JenisImunisasi::where(
+            'aktif',
+            true
+        )->get();
+
+        return view(
+            'pelayanan.create',
+            compact('anak', 'jenisImunisasi')
+        );
     }
 
     public function store(Request $request)

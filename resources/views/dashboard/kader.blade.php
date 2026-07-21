@@ -5,14 +5,15 @@
 <div class="p-6">
 
     <!-- HEADER -->
-    <div class="mb-8">
-        <h1 class="text-3xl font-bold text-gray-800">
-            Dashboard Kader
-        </h1>
+    <div class="bg-gradient-to-r from-blue-50 to-blue-100 rounded-3xl p-8 mb-8">
 
-        <p class="text-gray-500 mt-1">
-            Selamat datang, {{ auth()->user()->name }} 👋
-        </p>
+    <h1 class="text-3xl font-bold text-gray-800">
+        Dashboard kader 
+    </h1>
+
+    <p class="text-gray-600 mt-2">
+        Selamat datang, {{ auth()->user()->name }} 👋
+    </p>
     </div>
 
     <!-- STATISTIK -->

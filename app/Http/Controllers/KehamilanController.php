@@ -37,6 +37,20 @@ class KehamilanController extends Controller
         return view('kehamilan.create', compact('orangTua'));
     }
 
+   public function destroy($id)
+    {
+        $kehamilan = Kehamilan::findOrFail($id);
+
+        $kehamilan->delete();
+
+        return redirect()
+                ->route('kehamilan.index')
+                ->with(
+                    'success',
+                    'Data ibu hamil berhasil dihapus.'
+                );
+    }
+
     public function store(Request $request)
     {
         $request->validate([

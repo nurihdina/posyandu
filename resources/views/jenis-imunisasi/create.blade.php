@@ -103,6 +103,114 @@
                     @enderror
                 </div>
 
+                <div>
+                    <label class="block text-sm text-gray-500 mb-2">
+                        Usia Rekomendasi Min (bulan)
+                    </label>
+
+                    <input type="number"
+                           name="usia_rekomendasi_min"
+                           value="{{ old('usia_rekomendasi_min') }}"
+                           min="0"
+                           class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500">
+
+                    @error('umur_max')
+                        <p class="text-red-500 text-sm mt-1">
+                            {{ $message }}
+                        </p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label class="block text-sm text-gray-500 mb-2">
+                        Usia Rekomendasi Max (bulan)
+                    </label>
+
+                    <input type="number"
+                           name="usia_rekomendasi_max"
+                           value="{{ old('usia_rekomendasi_max') }}"
+                           min="0"
+                           class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500">
+
+                    @error('umur_max')
+                        <p class="text-red-500 text-sm mt-1">
+                            {{ $message }}
+                        </p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label class="block text-sm text-gray-500 mb-2">
+                        Usia Baduta Min (bulan)
+                    </label>
+
+                    <input type="number"
+                           name="usia_baduta_min"
+                           value="{{ old('usia_baduta_min') }}"
+                           min="0"
+                           class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500">
+
+                    @error('umur_max')
+                        <p class="text-red-500 text-sm mt-1">
+                            {{ $message }}
+                        </p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label class="block text-sm text-gray-500 mb-2">
+                        Usia Baduta Max (bulan)
+                    </label>
+
+                    <input type="number"
+                           name="usia_baduta_max"
+                           value="{{ old('usia_baduta_max') }}"
+                           min="0"
+                           class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500">
+
+                    @error('umur_max')
+                        <p class="text-red-500 text-sm mt-1">
+                            {{ $message }}
+                        </p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label class="block text-sm text-gray-500 mb-2">
+                        Usia Kejar Min (bulan)
+                    </label>
+
+                    <input type="number"
+                           name="usia_kejar_min"
+                           value="{{ old('usia_kejar_min') }}"
+                           min="0"
+                           class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500">
+
+                    @error('umur_max')
+                        <p class="text-red-500 text-sm mt-1">
+                            {{ $message }}
+                        </p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label class="block text-sm text-gray-500 mb-2">
+                        Usia Kejar Max (bulan)
+                    </label>
+
+                    <input type="number"
+                           name="usia_kejar_max"
+                           value="{{ old('usia_kejar_max') }}"
+                           min="0"
+                           class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500">
+
+                    @error('umur_max')
+                        <p class="text-red-500 text-sm mt-1">
+                            {{ $message }}
+                        </p>
+                    @enderror
+                </div>
+
             </div>
 
             <!-- KETERANGAN -->

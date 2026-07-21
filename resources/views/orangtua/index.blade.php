@@ -37,7 +37,7 @@
                     <th class="px-3 py-3">Tgl Lahir</th>
                     <th class="px-3 py-3">JK</th>
                     <th class="px-3 py-3">BB (kg)</th>
-                    <th class="px-3 py-3">TB (cm)</th>
+                    <th class="px-3 py-3">PB (cm)</th>
                     <th class="px-3 py-3 text-center">Aksi</th>
                 </tr>
             </thead>
@@ -80,7 +80,7 @@
                 </td>
                 
                 <td class="px-3 py-4">
-                    {{ $a->tb_lahir ?? '-' }}
+                    {{ $a->pb_lahir ?? '-' }}
                 </td>
 
                     <td class="p-4">

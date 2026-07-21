@@ -12,7 +12,7 @@
 <div class="flex min-h-screen">
 
     <!-- SIDEBAR -->
-    <aside class="w-64 bg-blue-50 border-r border-blue-100 min-h-screen">
+    <aside class="w-64 bg-bl-50 border-r border-blue-100 min-h-screen">
 
     <!-- Logo -->
     <div class="p-8 border-b border-blue-100">
@@ -133,7 +133,7 @@
             <span>Jadwal Imunisasi</span>
         </a>
 
-        <!-- LAPORAN -->
+        <!-- INFORMASI -->
         <p class="mt-6 mb-2 px-4 text-xs font-bold uppercase text-blue-400">
             Informasi
         </p>
@@ -146,6 +146,34 @@
 
             <i class="bi bi-bell"></i>
             <span>Notifikasi</span>
+        </a>
+
+        <p class="mt-6 mb-2 px-4 text-xs font-bold uppercase text-blue-400">
+            Laporan
+        </p>
+        <a href="/laporan"
+        class="flex items-center gap-3 px-4 py-3 rounded-xl
+        {{ request()->is('laporan*')
+                ? 'bg-blue-500 text-white shadow'
+                : 'hover:bg-blue-100' }}">
+
+            <i class="bi bi-file-earmark-bar-graph"></i>
+            <span>Laporan</span>
+        </a>
+
+        <!-- AKUN -->
+        <p class="mt-6 mb-2 px-4 text-xs font-bold uppercase text-blue-400">
+            Akun
+        </p>
+
+        <a href="{{ route('profile.edit') }}"
+        class="flex items-center gap-3 px-4 py-3 rounded-xl mb-1
+        {{ request()->is('profile')
+                ? 'bg-blue-500 text-white shadow'
+                : 'hover:bg-blue-100' }}">
+
+            <i class="bi bi-person-circle"></i>
+            <span>Profil Saya</span>
         </a>
 
     </nav>

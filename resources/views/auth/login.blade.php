@@ -2,10 +2,13 @@
 <html>
 <head>
     <title>Login Posyandu</title>
+
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 
     <style>
         body {
@@ -14,77 +17,138 @@
     </style>
 </head>
 
-<body class="bg-gray-50 min-h-screen flex items-center justify-center px-6 relative">
+<body class="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-100 flex items-center justify-center px-4 relative overflow-hidden">
 
-    <!-- background soft -->
-    <div class="absolute w-72 h-72 bg-blue-100 rounded-full blur-3xl opacity-30 top-10 left-10"></div>
-    <div class="absolute w-72 h-72 bg-green-100 rounded-full blur-3xl opacity-30 bottom-10 right-10"></div>
+    <!-- Background -->
+    <div class="absolute w-80 h-80 bg-blue-200 rounded-full blur-3xl opacity-20 -top-10 -left-10"></div>
+    <div class="absolute w-80 h-80 bg-cyan-200 rounded-full blur-3xl opacity-20 -bottom-10 -right-10"></div>
 
-    <!-- CARD -->
+    <!-- Card Login -->
     <div class="relative z-10 w-full max-w-md">
 
-        <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+        <div class="bg-white/90 backdrop-blur-md p-10 rounded-3xl shadow-2xl border border-white">
 
-            <!-- HEADER -->
+            <!-- Logo -->
             <div class="text-center mb-8">
-                <h1 class="text-xl font-semibold text-gray-800">
-                    LOGIN POSYANDU
+
+                <div class="w-20 h-20 mx-auto rounded-full bg-blue-100 flex items-center justify-center shadow-md mb-4">
+
+                    <i class="bi bi-heart-pulse-fill text-blue-600 text-4xl"></i>
+
+                </div>
+
+                <h1 class="text-3xl font-bold text-gray-800">
+                    Login Posyandu
                 </h1>
-                <p class="text-sm text-gray-400 mt-2">
-                    Masuk untuk melanjutkan
+
+                <p class="text-gray-500 mt-2">
+                    Masuk untuk melanjutkan ke sistem
                 </p>
+
             </div>
 
             <form method="POST" action="{{ route('login') }}" class="space-y-5">
                 @csrf
 
-                <!-- EMAIL -->
+                <!-- Email -->
                 <div>
-                    <label class="block text-sm text-gray-500 mb-2">Email</label>
 
-                    <div class="relative">
-                        <input type="email" name="email"
-                            placeholder="Masukkan email anda"
-                           class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
-                    </div>
-                </div>
-
-                <!-- PASSWORD -->
-               <div>
-    <label class="block text-sm text-gray-500 mb-2">Password</label>
-
-    <div class="relative">
-        <input type="password" name="password"
-            placeholder="Masukkan password"
-            autocomplete="current-password"
-            class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
-    </div>
-</div>
-
-                <!-- REMEMBER -->
-                <div class="flex items-center justify-between text-sm text-gray-500">
-                    <label class="flex items-center gap-2">
-                        <input type="checkbox" class="accent-blue-500">
-                        Ingat saya
+                    <label class="block text-sm font-medium text-gray-600 mb-2">
+                        Email
                     </label>
 
-                    <a href="#" class="text-blue-500 hover:underline">
-                        Lupa?
-                    </a>
+                    <div class="relative">
+
+                        <i class="bi bi-envelope absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+
+                        <input
+                            type="email"
+                            name="email"
+                            value="{{ old('email') }}"
+                            required
+                            placeholder="Masukkan email"
+                            class="w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+
+                    </div>
+
+                    @error('email')
+                        <p class="text-red-500 text-sm mt-1">
+                            {{ $message }}
+                        </p>
+                    @enderror
+
                 </div>
 
-                <!-- BUTTON -->
-                <button type="submit"
-                    class="w-full bg-blue-500 text-white py-3 rounded-xl text-sm font-medium hover:bg-blue-600 transition">
+                <!-- Password -->
+                <div>
+
+                    <label class="block text-sm font-medium text-gray-600 mb-2">
+                        Password
+                    </label>
+
+                    <div class="relative">
+
+                        <i class="bi bi-lock absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+
+                        <input
+                            type="password"
+                            name="password"
+                            required
+                            placeholder="Masukkan password"
+                            class="w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+
+                    </div>
+
+                    @error('password')
+                        <p class="text-red-500 text-sm mt-1">
+                            {{ $message }}
+                        </p>
+                    @enderror
+
+                </div>
+
+                <!-- Remember -->
+                <div class="flex items-center justify-between text-sm">
+
+                    <label class="flex items-center gap-2 text-gray-500">
+
+                        <input type="checkbox"
+                               name="remember"
+                               class="accent-blue-600">
+
+                        Ingat saya
+
+                    </label>
+
+                    <a href="#"
+                       class="text-blue-600 hover:underline">
+                        Lupa password?
+                    </a>
+
+                </div>
+
+                <!-- Button -->
+                <button
+                    type="submit"
+                    class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-lg transition duration-300">
+
+                    <i class="bi bi-box-arrow-in-right mr-2"></i>
                     Masuk
+
                 </button>
 
-                <!-- REGISTER -->
-                <p class="text-center text-sm text-gray-400">
+                <!-- Register -->
+                <p class="text-center text-sm text-gray-500">
+
                     Belum punya akun?
-                    <a href="{{ route('register') }}" class="text-blue-500 hover:underline">
+
+                    <a href="{{ route('register') }}"
+                       class="text-blue-600 font-semibold hover:underline">
+
                         Daftar
+
                     </a>
+
                 </p>
 
             </form>
@@ -92,5 +156,6 @@
         </div>
 
     </div>
+
 </body>
 </html>

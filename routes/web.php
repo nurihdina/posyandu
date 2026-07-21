@@ -10,6 +10,9 @@ use App\Http\Controllers\KehamilanController;
 use App\Http\Controllers\PemeriksaanKehamilanController;
 use App\Http\Controllers\PelayananAnakController;
 use App\Http\Controllers\JenisImunisasiController;
+use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
@@ -29,6 +32,10 @@ Route::get('/', function () {
 */
 Route::get('/dashboard', function () {
 
+    if (auth::user()->role == 'admin') {
+        return redirect('/dashboard-admin');
+    }
+
     if (auth::user()->role == 'kader') {
         return redirect('/dashboard-kader');
     }
@@ -36,6 +43,8 @@ Route::get('/dashboard', function () {
     if (auth::user()->role == 'orang_tua') {
         return redirect('/dashboard-orangtua');
     }
+
+    abort(403);
 
 })->middleware(['auth'])->name('dashboard');
 /*
@@ -49,34 +58,15 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-/*
-|--------------------------------------------------------------------------
-| KADER AREA
-|--------------------------------------------------------------------------
-*/
-//Route::middleware(['auth', 'role:kader'])->group(function () {
-    //Route::get('/dashboard-kader', [DashboardController::class, 'kader'])
-    //->name('dashboard.kader');
+// ROLE ADMIN
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/dashboard-admin',[AdminController::class, 'dashboard'])->name('dashboard.admin');
+    Route::resource('users', UserController::class);
 
-    // DATA ANAK
-    //Route::get('/anak', [AnakController::class, 'index'])->name('anak.index');
-    //Route::get('/anak/create', [AnakController::class, 'create'])->name('anak.create');
-    //Route::post('/anak/store', [AnakController::class, 'store'])->name('anak.store');
-    //Route::get('/anak/{id}/edit', [AnakController::class, 'edit'])->name('anak.edit');
-    //Route::put('/anak/{id}', [AnakController::class, 'update'])->name('anak.update');
-    //Route::delete('/anak/{id}', [AnakController::class, 'destroy'])->name('anak.destroy');
+});
 
-    // JADWAL
-   // Route::get('/jadwal/create', [JadwalController::class, 'create'])->name('jadwal.create');
-    //Route::post('/jadwal/store', [JadwalController::class, 'store'])->name('jadwal.store');
+// ROLE ORANG TUA
 
-//});
-
-/*
-|--------------------------------------------------------------------------
-| ORANG TUA AREA
-|--------------------------------------------------------------------------
-*/
 Route::middleware(['auth', 'role:orang_tua'])->group(function () {
 
     Route::get('/dashboard-orangtua', [DashboardController::class, 'orangtua'])->name('dashboard.orangtua');
@@ -157,14 +147,22 @@ Route::middleware(['auth', 'role:kader'])->group(function () {
     Route::post('/pelayanan-anak/store', [PelayananAnakController::class, 'store']);
     
     // KEHAMILAN
-    Route::get('/kehamilan', [KehamilanController::class, 'index']);
+    Route::get('/kehamilan', [KehamilanController::class, 'index'])->name ('kehamilan.index');
     Route::get('/kehamilan/create', [KehamilanController::class, 'create']);
     Route::post('/kehamilan/store', [KehamilanController::class, 'store']);
+    Route::delete('/kehamilan/{id}', [KehamilanController::class, 'destroy'])->name('kehamilan.destroy');
     Route::get('/kehamilan/{id}', [KehamilanController::class, 'show']);
     Route::post('/kehamilan/{id}/selesai',[KehamilanController::class, 'selesai']);
     Route::get('/kehamilan/{id}/pemeriksaan/create',[PemeriksaanKehamilanController::class, 'create']);
     Route::post('/kehamilan/{id}/pemeriksaan/store',[PemeriksaanKehamilanController::class, 'store']);
 
+    // LAPORAN
+    Route::get('/laporan',[LaporanController::class, 'index'])->name('laporan.index');
+    Route::get('/laporan/penimbangan',[LaporanController::class, 'penimbangan'])->name('laporan.penimbangan');
+    Route::get('/laporan/penimbangan/pdf',[LaporanController::class, 'penimbanganPdf'])->name('laporan.penimbangan.pdf');
+    Route::get('/laporan/imunisasi/pdf',[LaporanController::class, 'imunisasiPdf'])->name('laporan.imunisasi.pdf');
+    Route::get('/laporan/kehamilan/pdf',[LaporanController::class, 'kehamilanPdf'])->name('laporan.kehamilan.pdf');
+    Route::get('/laporan/statistik/pdf',[LaporanController::class, 'statistikPdf'])->name('laporan.statistik.pdf');
 });
 
 /*
@@ -174,16 +172,18 @@ Route::middleware(['auth', 'role:kader'])->group(function () {
 */
 Route::post('/save-token', function (Request $request) {
 
-    /** @var User $user */
+    /** @var \App\Models\User|null $user */
     $user = auth::user();
 
-    if ($user) {
+    if ($user && $user->fcm_token !== $request->token) {
         $user->update([
             'fcm_token' => $request->token
         ]);
     }
 
-    return response()->json(['success' => true]);
+    return response()->json([
+        'success' => true
+    ]);
 
 })->middleware('auth');
 require __DIR__.'/auth.php';

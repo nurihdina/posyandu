@@ -29,16 +29,15 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        if (auth::user()->role == 'kader') {
-    return redirect('/dashboard-kader');
-} else {
-    return redirect('/dashboard-orangtua');
-}
+        if (Auth::user()->role == 'admin') {
+            return redirect('/dashboard-admin');
+        } elseif (Auth::user()->role == 'kader') {
+            return redirect('/dashboard-kader');
+        } else {
+            return redirect('/dashboard-orangtua');
+        }
     }
 
-    /**
-     * Destroy an authenticated session.
-     */
     public function destroy(Request $request): RedirectResponse
     {
         Auth::guard('web')->logout();

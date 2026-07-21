@@ -9,13 +9,25 @@ class JenisImunisasi extends Model
 {
     protected $table = 'jenis_imunisasi';
 
-    protected $fillable = [
-        'nama_imunisasi',
-        'umur_min',
-        'umur_max',
-        'deskripsi',
-        'aktif'
-    ];
+   protected $fillable = [
+
+    'nama_imunisasi',
+
+    'umur_min',
+    'umur_max',
+
+    'usia_rekomendasi_min',
+    'usia_rekomendasi_max',
+
+    'usia_baduta_min',
+    'usia_baduta_max',
+
+    'usia_kejar_min',
+    'usia_kejar_max',
+
+    'deskripsi',
+    'aktif'
+];
 
     public function jadwal()
     {

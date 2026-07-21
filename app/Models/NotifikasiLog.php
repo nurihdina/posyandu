@@ -13,6 +13,7 @@ class NotifikasiLog extends Model
         'judul',
         'pesan',
         'sent_at',
-        'status'
+        'status',
+        'error_message'
     ];
 }
