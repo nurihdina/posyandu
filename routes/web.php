@@ -60,8 +60,14 @@ Route::middleware('auth')->group(function () {
 
 // ROLE ADMIN
 Route::middleware(['auth', 'role:admin'])->group(function () {
-    Route::get('/dashboard-admin',[AdminController::class, 'dashboard'])->name('dashboard.admin');
+
+    Route::get('/dashboard-admin', [AdminController::class, 'dashboard'])
+        ->name('dashboard.admin');
+
     Route::resource('users', UserController::class);
+
+    Route::get('/admin/rekapan', [AdminController::class, 'rekapan'])
+        ->name('admin.rekapan');
 
 });
 
@@ -155,14 +161,32 @@ Route::middleware(['auth', 'role:kader'])->group(function () {
     Route::post('/kehamilan/{id}/selesai',[KehamilanController::class, 'selesai']);
     Route::get('/kehamilan/{id}/pemeriksaan/create',[PemeriksaanKehamilanController::class, 'create']);
     Route::post('/kehamilan/{id}/pemeriksaan/store',[PemeriksaanKehamilanController::class, 'store']);
+});
 
-    // LAPORAN
-    Route::get('/laporan',[LaporanController::class, 'index'])->name('laporan.index');
-    Route::get('/laporan/penimbangan',[LaporanController::class, 'penimbangan'])->name('laporan.penimbangan');
-    Route::get('/laporan/penimbangan/pdf',[LaporanController::class, 'penimbanganPdf'])->name('laporan.penimbangan.pdf');
-    Route::get('/laporan/imunisasi/pdf',[LaporanController::class, 'imunisasiPdf'])->name('laporan.imunisasi.pdf');
-    Route::get('/laporan/kehamilan/pdf',[LaporanController::class, 'kehamilanPdf'])->name('laporan.kehamilan.pdf');
-    Route::get('/laporan/statistik/pdf',[LaporanController::class, 'statistikPdf'])->name('laporan.statistik.pdf');
+Route::middleware(['auth', 'role:admin|kader'])->group(function () {
+
+    Route::get('/laporan', [LaporanController::class, 'index'])
+        ->name('laporan.index');
+
+    Route::get('/laporan/penimbangan', [LaporanController::class, 'penimbangan'])
+        ->name('laporan.penimbangan');
+
+    Route::get('/laporan/penimbangan/pdf',
+        [LaporanController::class, 'penimbanganPdf'])
+        ->name('laporan.penimbangan.pdf');
+
+    Route::get('/laporan/imunisasi/pdf',
+        [LaporanController::class, 'imunisasiPdf'])
+        ->name('laporan.imunisasi.pdf');
+
+    Route::get('/laporan/kehamilan/pdf',
+        [LaporanController::class, 'kehamilanPdf'])
+        ->name('laporan.kehamilan.pdf');
+
+    Route::get('/laporan/statistik/pdf',
+        [LaporanController::class, 'statistikPdf'])
+        ->name('laporan.statistik.pdf');
+
 });
 
 /*

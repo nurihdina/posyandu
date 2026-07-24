@@ -203,7 +203,11 @@
 </div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getMessaging, getToken } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
+import {
+    getMessaging,
+    getToken,
+    isSupported
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyBrYlyn4FypRkmBrMQ1rSELDH5hzb6Yac8",
@@ -213,49 +217,71 @@ const firebaseConfig = {
     appId: "1:81787773357:web:f91e21cfdf91b5d72b8124"
 };
 
-const app = initializeApp(firebaseConfig);
-const messaging = getMessaging(app);
-
 window.addEventListener("load", async () => {
 
+    console.log("===== FIREBASE START =====");
+
+    // Browser support
+    if (!(await isSupported())) {
+        console.error("Firebase Messaging tidak didukung browser ini");
+        return;
+    }
+
     if (!("serviceWorker" in navigator)) {
-        console.log("Browser tidak mendukung Service Worker");
+        console.error("Service Worker tidak didukung");
         return;
     }
 
     try {
 
-        // Register Service Worker
+        // Inisialisasi Firebase
+        const app = initializeApp(firebaseConfig);
+
+        const messaging = getMessaging(app);
+
+        console.log("Firebase OK");
+        console.log("Messaging:", messaging);
+
+        // Register SW
         const registration = await navigator.serviceWorker.register("/firebase-messaging-sw.js");
 
-        // Tunggu sampai aktif
         await navigator.serviceWorker.ready;
 
         console.log("Service Worker aktif");
+        console.log(registration);
 
-        // Minta izin notifikasi
+        // Cek subscription lama
+        const subscription = await registration.pushManager.getSubscription();
+
+        console.log("Subscription Lama:");
+        console.log(subscription);
+
+        // Permission
         const permission = await Notification.requestPermission();
 
-        console.log("IZIN:", permission);
+        console.log("Permission:", permission);
 
         if (permission !== "granted") {
+            console.error("User menolak notifikasi");
             return;
         }
 
-        // Ambil token
+        console.log("Mengambil Token...");
+
         const currentToken = await getToken(messaging, {
             vapidKey: "BCkuNyPXmDS3UWxMI0TBSwSyiATlcHPpbhcnGjpDFmQZXdZysIBefoyybcsnIFUSuTTn1xFOdFGZyKHhnMhdixQ",
             serviceWorkerRegistration: registration
         });
 
+        console.log("TOKEN:");
+        console.log(currentToken);
+
         if (!currentToken) {
-            console.log("Token tidak tersedia");
+            console.error("Token kosong");
             return;
         }
 
-        console.log("TOKEN:", currentToken);
-
-        await fetch("/save-token", {
+        const response = await fetch("/save-token", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -266,8 +292,27 @@ window.addEventListener("load", async () => {
             })
         });
 
+        console.log("Status Save Token:", response.status);
+
+        const result = await response.json();
+
+        console.log("Response Laravel:");
+        console.log(result);
+
     } catch (err) {
-        console.error("ERROR TOKEN:", err);
+
+        console.error("===== ERROR =====");
+
+        console.error(err);
+
+        console.error("Name:", err.name);
+
+        console.error("Message:", err.message);
+
+        console.error("Stack:", err.stack);
+
+        console.error("JSON:", JSON.stringify(err));
+
     }
 
 });

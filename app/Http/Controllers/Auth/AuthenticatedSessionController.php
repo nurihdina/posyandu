@@ -30,7 +30,7 @@ class AuthenticatedSessionController extends Controller
         $request->session()->regenerate();
 
         if (Auth::user()->role == 'admin') {
-            return redirect('/dashboard-admin');
+        return redirect()->route('admin.rekapan');
         } elseif (Auth::user()->role == 'kader') {
             return redirect('/dashboard-kader');
         } else {
