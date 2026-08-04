@@ -20,9 +20,12 @@ th,td{
 </head>
 <body>
 
-<h2 align="center">
-    Laporan Data Ibu Hamil
-</h2>
+<h2>Laporan Data Ibu Hamil</h2>
+
+<p style="text-align:right; font-size:12px; margin-bottom:15px;">
+    Tanggal Cetak :
+    {{ \Carbon\Carbon::now()->translatedFormat('d F Y, H:i') }} WITA
+</p>
 
 <table>
 

@@ -28,6 +28,11 @@
 
 <h2>Laporan Imunisasi Posyandu</h2>
 
+<p style="text-align:right; font-size:12px; margin-bottom:15px;">
+    Tanggal Cetak :
+    {{ \Carbon\Carbon::now()->translatedFormat('d F Y, H:i') }} WITA
+</p>
+
 <table>
 
     <thead>

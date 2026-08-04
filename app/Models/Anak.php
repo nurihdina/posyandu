@@ -34,3 +34,4 @@ protected $fillable = [
         return $this->hasMany(PelayananAnak::class);
     }
 }
+

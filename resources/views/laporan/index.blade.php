@@ -105,7 +105,7 @@
             </a>
 
             {{-- Statistik --}}
-            <a href="{{ route('laporan.statistik.pdf') }}"
+            <a href="{{ route('laporan.statistik') }}"
                class="rounded-2xl border border-gray-100 shadow-sm hover:shadow-lg transition p-6 group">
 
                 <div class="w-16 h-16 rounded-2xl bg-purple-100 flex items-center justify-center mb-5">
@@ -122,8 +122,8 @@
 
                 <button
                     class="mt-6 bg-purple-500 group-hover:bg-purple-600 text-white px-4 py-2 rounded-lg">
-                    <i class="bi bi-download me-1"></i>
-                    Unduh PDF
+                    <i class="bi bi-eye"></i>
+                    Lihat
                 </button>
             </a>
         </div>

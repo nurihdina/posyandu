@@ -65,17 +65,19 @@ class LaporanController extends Controller
     return $pdf->download('laporan_kehamilan.pdf');
     }
 
-    public function statistikPdf()
-    {
+    public function statistikPdf(Request $request)
+{
     $totalAnak = Anak::count();
 
     $totalIbuHamil = Kehamilan::count();
 
-    $totalPertumbuhan =
-        Pertumbuhan::count();
+    $totalPertumbuhan = Pertumbuhan::count();
 
-    $totalImunisasi =
-        JadwalImunisasi::count();
+    $totalImunisasi = JadwalImunisasi::count();
+
+    $barChart = $request->barChart;
+
+    $pieChart = $request->pieChart;
 
     $pdf = Pdf::loadView(
         'laporan.pdf.statistik',
@@ -83,12 +85,33 @@ class LaporanController extends Controller
             'totalAnak',
             'totalIbuHamil',
             'totalPertumbuhan',
-            'totalImunisasi'
+            'totalImunisasi',
+            'barChart',
+            'pieChart'
         )
     );
 
-    return $pdf->download(
-        'laporan_statistik.pdf'
+    return $pdf->download('laporan_statistik.pdf');
+}
+
+    public function statistik()
+{
+    $totalAnak = Anak::count();
+
+    $totalIbuHamil = Kehamilan::count();
+
+    $totalPertumbuhan = Pertumbuhan::count();
+
+    $totalImunisasi = JadwalImunisasi::count();
+
+    return view(
+        'laporan.statistik',
+        compact(
+            'totalAnak',
+            'totalIbuHamil',
+            'totalPertumbuhan',
+            'totalImunisasi'
+        )
     );
-    }
+}
 }

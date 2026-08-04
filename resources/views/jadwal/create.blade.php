@@ -42,69 +42,67 @@
 
             @csrf
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-                <!-- ANAK -->
-                <div class="md:col-span-2">
-                    <label class="block text-sm text-gray-500 mb-2">
-                        Anak
-                    </label>
+            <!-- JENIS IMUNISASI -->
+            <div class="md:col-span-2">
+                <label class="block text-sm text-gray-500 mb-2">
+                    Jenis Imunisasi
+                </label>
 
-                    <select
-                        name="anak_id"
-                        id="anak_id"
-                        class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500">
+                <select
+                    name="jenis_imunisasi_id"
+                    id="jenis_imunisasi_id"
+                    class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500">
 
-                        <option value="">
-                            -- Pilih Anak --
+                    <option value="">
+                        -- Pilih Imunisasi --
+                    </option>
+
+                    @foreach($jenisImunisasi as $j)
+                        <option
+                            value="{{ $j->id }}"
+                            data-min="{{ $j->umur_min }}"
+                            data-max="{{ $j->umur_max }}">
+
+                            {{ $j->nama_imunisasi }}
+                            ({{ $j->umur_min }} - {{ $j->umur_max }} bulan)
+
                         </option>
+                    @endforeach
 
-                        @foreach($anak as $a)
-                            <option
-                                value="{{ $a->id }}"
-                                data-umur="{{ (int) \Carbon\Carbon::parse($a->tanggal_lahir)->diffInMonths(now()) }}">
+                </select>
+            </div>
 
-                                {{ $a->nama }}
-                                ({{ (int) \Carbon\Carbon::parse($a->tanggal_lahir)->diffInMonths(now()) }} bulan)
-                                - {{ $a->orangTua->name ?? '-' }}
+            <!-- ANAK -->
+            <div>
+                <label class="block text-sm text-gray-500 mb-2">
+                    Anak
+                </label>
 
-                            </option>
-                        @endforeach
+                <select
+                    name="anak_id"
+                    id="anak_id"
+                    class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500">
 
-                    </select>
-                </div>
+                    <option value="">
+                        -- Pilih Anak --
+                    </option>
 
-                <!-- JENIS IMUNISASI -->
-                <div>
-                    <label class="block text-sm text-gray-500 mb-2">
-                        Jenis Imunisasi
-                    </label>
+                    @foreach($anak as $a)
+                        <option
+                            value="{{ $a->id }}"
+                            data-umur="{{ (int) \Carbon\Carbon::parse($a->tanggal_lahir)->diffInMonths(now()) }}">
 
-                    <select
-                        name="jenis_imunisasi_id"
-                        id="jenis_imunisasi_id"
-                        class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500">
+                            {{ $a->nama }}
+                            ({{ (int) \Carbon\Carbon::parse($a->tanggal_lahir)->diffInMonths(now()) }} bulan)
+                            - {{ $a->orangTua->name ?? '-' }}
 
-                        <option value="">
-                            -- Pilih Imunisasi --
                         </option>
+                    @endforeach
 
-                        @foreach($jenisImunisasi as $j)
-
-                            <option
-                                value="{{ $j->id }}"
-                                data-min="{{ $j->umur_min }}"
-                                data-max="{{ $j->umur_max }}">
-
-                                {{ $j->nama_imunisasi }}
-                                ({{ $j->umur_min }} - {{ $j->umur_max }} bulan)
-
-                            </option>
-
-                        @endforeach
-
-                    </select>
-                </div>
+                </select>
+            </div>
 
                 <!-- TANGGAL -->
                 <div>
